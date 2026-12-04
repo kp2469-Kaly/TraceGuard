@@ -1,6 +1,6 @@
 # TraceGuard: Do Self-Supervised Trace Representations Flag Failing AI Agents Better Than Classical Anomaly Detectors?
 
-**Kalyana Balaji Rajgopal Pabbisetty** · **Sathish Reddy Pidugu** · Group 6  
+**Kalyana Balaji Rajgopal Pabbisetty** · **Sathish Reddy Pidugu** · Group 4  
 Northern Arizona University · CS 572: Unsupervised Machine Learning · Fall 2026
 
 > **Run provenance.** All numbers come from a full run of `run.py` (CPU, seed

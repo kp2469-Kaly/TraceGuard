@@ -2,7 +2,7 @@
 
 Unsupervised detection of failing AI-agent runs from partial execution traces.
 
-**Authors:** Kalyana Balaji Rajgopal Pabbisetty, Sathish Reddy Pidugu (Group 6, CS 572: Unsupervised Machine Learning, Northern Arizona University)
+**Authors:** Kalyana Balaji Rajgopal Pabbisetty, Sathish Reddy Pidugu (Group 4, CS 572: Unsupervised Machine Learning, Northern Arizona University)
 
 TraceGuard asks two questions:
 

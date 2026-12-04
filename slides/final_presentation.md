@@ -11,7 +11,7 @@ style: |
 # TraceGuard
 ## Can self-supervised trace representations flag failing AI agents?
 
-Kalyana Balaji Rajgopal Pabbisetty · Sathish Reddy Pidugu · Group 6
+Kalyana Balaji Rajgopal Pabbisetty · Sathish Reddy Pidugu · Group 4
 
 CS 572: Unsupervised Machine Learning · Northern Arizona University
 
