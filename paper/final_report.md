@@ -1,4 +1,4 @@
-# TraceGuard: Do Self-Supervised Trace Representations Flag Failing AI Agents Better Than Classical Anomaly Detectors?
+# TraceGuard: Context-Aware Self-Supervised Anomaly Detection for Autonomous AI Agent Workflows
 
 **Kalyana Balaji Rajgopal Pabbisetty** · **Sathish Reddy Pidugu** · Group 4  
 Northern Arizona University · CS 572: Unsupervised Machine Learning · Fall 2026
@@ -33,11 +33,13 @@ among the six anomaly methods at every checkpoint, with full-trace average
 precision (AP) 0.402 [95% CI 0.349, 0.464] and AUROC 0.490, close to the
 no-skill AP of 0.399. The global encoder score (**SSL-Global**) was
 competitive with the best classical baseline: AP 0.448 vs Isolation Forest
-0.473 at the full trace. SSL-Global was the strongest method early on, with
-AP 0.468 after five calls and 0.475 after ten (AUROC 0.626 and 0.648).
+0.473 at the full trace. SSL-Global had the highest observed scores early on,
+with AP 0.468 after five calls and 0.475 after ten (AUROC 0.626 and 0.648),
+although K-Means was close at ten calls (AP 0.474).
 SSL-Global beat SSL-Context by +0.047 AP [0.025, 0.071] at the full trace and
-by +0.096 [0.072, 0.124] after five calls. All signals are weak (AUROC ≤
-0.65) and vary strongly by benchmark. Neither hypothesis is supported.
+by +0.096 [0.072, 0.124] after five calls. All pooled results have AUROC
+below 0.65, although some benchmarks and model subgroups show stronger
+performance (for example, AUROC 0.80 on SWE-bench). Neither hypothesis is supported.
 Self-supervised embeddings do carry some early-warning signal, and scoring per
 benchmark hurts rather than helps.
 
@@ -71,7 +73,8 @@ failures highest.
 3. A comparison against four classical detectors and a length-only reference,
    with task-group bootstrap intervals, ablations and error analysis.
 4. A negative result with an explanation: per-benchmark scoring hurts, while
-   the global self-supervised score is the best early detector.
+   the global self-supervised score has the highest observed early-detection
+   scores.
 
 ## 2. Data
 
@@ -171,10 +174,15 @@ benchmarks share one scale and one threshold.
 
 ### 3.4 Evaluation protocol
 
+- **Data roles.** Models are fitted on training data only. Unlabelled
+  validation data is used for early stopping, score standardisation and
+  thresholds; its outcome labels are never used. Test data is used only for
+  the final evaluation.
 - **Checkpoints.** Each test trace is scored after the first 25/50/75/100% of
   its calls. It is also scored after exactly 5 and exactly 10 calls, using
-  only sessions longer than that (n = 1,046 and 815). Models are refit for
-  each checkpoint.
+  only sessions longer than that (n = 1,046 and 815). The baseline models and
+  the embedding reference distributions are refit at each checkpoint. The
+  Transformer encoder is trained once and shared across checkpoints.
 - **Metrics.** Failure is the positive class. AP is the primary metric
   (no-skill AP equals failure prevalence); AUROC is also reported. At a
   threshold set to the 95th percentile of unlabelled validation scores, we
@@ -327,8 +335,10 @@ space.
 trace, SSL-Global is in the same range as PCA, GMM, Isolation Forest and
 K-Means (CIs overlap heavily), and Isolation Forest is nominally best. The
 encoder's advantage is in *early* detection. After 5 and 10 calls, SSL-Global
-has the best AP and AUROC, and its paired gain over SSL-Context is the
-largest of any method. This is the main point in favour of the sequence
+has the highest observed AP and AUROC, and its paired gain over SSL-Context
+is the largest of any method. Its margin over the best classical baseline is
+small (AP 0.475 vs 0.474 for K-Means at 10 calls), and we did not test it
+for significance, so this is not evidence of superiority over every baseline. This is the main point in favour of the sequence
 representation: it uses order-aware information from the first few calls
 that aggregate statistics miss.
 
@@ -350,7 +360,7 @@ benchmarks. Three likely reasons:
    fix that.
 
 **Practical use.** None of these detectors is accurate enough to deploy
-(best AUROC 0.65). Distance-based anomaly scores on token, error and tool
+(best pooled AUROC 0.65). Distance-based anomaly scores on token, error and tool
 telemetry capture a weak failure signal that depends on the benchmark. For
 SWE-bench-like settings with rare failures, they may help prioritise
 reviews.
@@ -368,7 +378,10 @@ reviews.
    duplicates.
 4. **Proxy features.** There are no tool-execution spans and no usable
    timing. Tool-call requests depend on the harness (`smolagents_code` makes
-   none).
+   none). When a call has no output message (24,555 spans), its tool-request
+   count is treated as zero, so missing and genuine zero counts are not
+   distinguished. Unlike the token features, the tool features have no
+   missingness flag.
 5. **Threshold ≠ false-positive rate.** The 95th-percentile threshold is set
    on unlabelled validation data that contains failures, so it does not
    guarantee a 5% false-positive rate.
@@ -386,8 +399,9 @@ TraceGuard tested whether a context-aware, self-supervised trace score would
 flag failing agent runs better than classical anomaly detectors. Under
 task-grouped splits with no label use, it did not. SSL-Context was the
 weakest method and no better than counting calls. The same encoder scored
-globally (SSL-Global) matched the classical baselines on full traces and was
-the best early detector after 5-10 calls.
+globally (SSL-Global) matched the classical baselines on full traces and had
+the highest observed early-detection scores after 5-10 calls, although its
+margin over K-Means at 10 calls was very small.
 
 Next steps: (i) hierarchical or shrinkage-to-global context references
 instead of independent per-benchmark covariances; (ii) richer span content

@@ -2,14 +2,14 @@
 marp: true
 theme: default
 paginate: true
-title: "TraceGuard: Self-Supervised vs Classical Anomaly Detection for Failing AI Agents"
+title: "TraceGuard: Context-Aware Self-Supervised Anomaly Detection for Autonomous AI Agent Workflows"
 style: |
   section { font-size: 24px; }
   table { font-size: 19px; }
 ---
 
 # TraceGuard
-## Can self-supervised trace representations flag failing AI agents?
+## Context-Aware Self-Supervised Anomaly Detection for Autonomous AI Agent Workflows
 
 Kalyana Balaji Rajgopal Pabbisetty · Sathish Reddy Pidugu · Group 4
 
@@ -104,7 +104,8 @@ Ledoit-Wolf covariance.
   after the **first 5 / 10 calls** (n = 1,046 / 815).
 - **Primary metric: average precision** (no-skill = failure prevalence ≈
   0.40). AUROC is secondary.
-- Threshold = 95th percentile of **unlabelled** validation scores.
+- Fit on train. Scale scores and set the threshold (95th percentile) on
+  **unlabelled** validation data. Test only for evaluation.
 - 95% CIs from **1,000 task-group bootstrap** resamples, with paired
   differences against SSL-Context.
 
@@ -137,13 +138,14 @@ indistinguishable from simply counting calls.
 
 ---
 
-## Early detection: SSL-Global leads in the first calls
+## Early detection: SSL-Global scores highest in the first calls
 
 ![w:1100](../results/figures/early_detection.png)
 
-- After 5 and 10 calls, SSL-Global has the best AP (0.468 / 0.475) and AUROC
-  (0.626 / 0.648).
-- This is where the sequence representation helps most.
+- After 5 and 10 calls, SSL-Global has the highest observed AP (0.468 / 0.475)
+  and AUROC (0.626 / 0.648).
+- The margin is small: K-Means reaches AP 0.474 at 10 calls. Not tested for
+  significance.
 
 ---
 
@@ -198,8 +200,9 @@ AUROC at 100% of the trace:
 - **H2 rejected:** SSL-Context was the weakest method at every checkpoint,
   no better than trace length.
 - **H1 partly unsupported:** SSL-Global ≈ classical baselines on full traces,
-  but it is the **best early detector** (5-10 calls).
-- All signals are weak (AUROC ≤ 0.65) and depend on the benchmark and model.
+  but it has the **highest observed early-detection scores** (5-10 calls).
+- All pooled results have AUROC below 0.65. Some benchmarks and models do
+  better (SWE-bench up to 0.82, DeepSeek-V3.2 up to 0.83).
   These detectors are not ready to deploy.
 - The contribution is a **leakage-controlled negative result** with
   bootstrap confidence intervals.
@@ -209,7 +212,8 @@ AUROC at 100% of the trace:
 ## Limitations and next steps
 
 **Limitations:** retrospective percentage checkpoints · 24.7% of sessions
-excluded (τ² only) · no tool-execution or timing data · single split/seed ·
+excluded (τ² only) · no tool-execution or timing data · missing tool counts
+treated as zero · single split/seed ·
 encoder stopped at the 40-epoch cap · associations, not causes
 
 **Next:** shrink context references toward the global one (hierarchical) ·

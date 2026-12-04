@@ -1,6 +1,6 @@
 # TraceGuard
 
-Unsupervised detection of failing AI-agent runs from partial execution traces.
+Context-Aware Self-Supervised Anomaly Detection for Autonomous AI Agent Workflows.
 
 **Authors:** Kalyana Balaji Rajgopal Pabbisetty, Sathish Reddy Pidugu (Group 4, CS 572: Unsupervised Machine Learning, Northern Arizona University)
 
@@ -27,7 +27,7 @@ On 1,137 held-out sessions (39.9% failures), at the full trace:
 | SSL-Context (TraceGuard) | 0.402 | 0.490 |
 | Prefix length (reference) | 0.396 | 0.455 |
 
-The context-aware score did not beat the others. The global self-supervised score was the best early detector (AP 0.468 after 5 calls, 0.475 after 10). See the paper for confidence intervals, per-benchmark results, ablations and error analysis.
+The context-aware score did not beat the others. The global self-supervised score had the highest observed early-detection scores (AP 0.468 after 5 calls, 0.475 after 10), though K-Means was close at 10 calls (0.474). All pooled results have AUROC below 0.65; some benchmarks and models do better. See the paper for confidence intervals, per-benchmark results, ablations and error analysis.
 
 ## Repository layout
 
@@ -96,6 +96,7 @@ Other options:
 - Percentage checkpoints are retrospective, because a trace's final length is unknown during a live run. The fixed 5- and 10-call checkpoints avoid this.
 - 2,481 τ² sessions have no task marker and are excluded, which may bias the τ² results.
 - The dataset has no tool-execution spans or usable timing, so tool use is measured as tool-call requests.
+- Calls with no output message have their tool-request count set to zero, so missing and genuine zero counts are not distinguished.
 - Results come from one split and seed.
 
 ## License

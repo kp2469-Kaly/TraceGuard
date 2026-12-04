@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TraceGuard</title>
+<title>TraceGuard: Context-Aware Self-Supervised Anomaly Detection for Autonomous AI Agent Workflows</title>
 <meta name="author" content="Kalyana Balaji Rajgopal Pabbisetty, Sathish Reddy Pidugu">
 <meta name="description" content="TraceGuard: unsupervised detection of failing AI-agent runs from partial execution traces. CS 572 final project, Group 4.">
 <style>
@@ -35,7 +35,7 @@
 <body>
 <main>
   <h1>TraceGuard</h1>
-  <p class="sub">Unsupervised detection of failing AI-agent runs from partial execution traces<br>
+  <p class="sub">Context-Aware Self-Supervised Anomaly Detection for Autonomous AI Agent Workflows<br>
   Kalyana Balaji Rajgopal Pabbisetty · Sathish Reddy Pidugu · Group 4 · CS 572: Unsupervised Machine Learning · Northern Arizona University · Fall 2026</p>
 
   <p class="links">
@@ -92,8 +92,8 @@
   <h2>Findings</h2>
   <ul>
     <li><strong>Context-aware scoring did not help.</strong> SSL-Context was the weakest method at every checkpoint, close to counting calls.</li>
-    <li><strong>The global self-supervised score was the best early detector</strong> (AP 0.468 after 5 calls, 0.475 after 10).</li>
-    <li>Isolation Forest was best on full traces. All signals are weak (AUROC at most 0.65) and depend strongly on the benchmark.</li>
+    <li><strong>The global self-supervised score had the highest observed early-detection scores</strong> (AP 0.468 after 5 calls, 0.475 after 10), though K-Means was close at 10 calls (0.474).</li>
+    <li>Isolation Forest was best on full traces. All pooled results have AUROC below 0.65, although some benchmarks and models do better (SWE-bench up to 0.82).</li>
     <li>Likely reasons context hurt: small per-benchmark samples, lost between-benchmark signal, and failing runs that are longer but not unusual.</li>
   </ul>
 
