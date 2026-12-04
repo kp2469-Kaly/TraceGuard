@@ -1,0 +1,9 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+._*
+__MACOSX/
+.ipynb_checkpoints/
+data/

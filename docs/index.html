@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceGuard</title>
+<style>
+  :root { --ink: #1d1d1f; --muted: #555; --line: #ddd; --accent: #12355b; --bg: #fff; --soft: #f5f6f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8e8e8; --muted: #aaa; --line: #333; --accent: #8db7e6; --bg: #121417; --soft: #1c1f24; }
+    img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 2.2rem; margin: 0 0 4px; color: var(--accent); }
+  h2 { font-size: 1.3rem; margin: 40px 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .links a { display: inline-block; margin: 0 8px 8px 0; padding: 8px 14px; border-radius: 6px; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  .scroll { overflow-x: auto; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.ours td { font-weight: 600; }
+  img { max-width: 100%; height: auto; display: block; margin: 12px 0 4px; border-radius: 4px; }
+  .cap { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
+  pre { background: var(--soft); padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; }
+  ul { padding-left: 22px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TraceGuard</h1>
+  <p class="sub">Unsupervised detection of failing AI-agent runs from partial execution traces<br>
+  Kalyana Balaji Rajgopal Pabbisetty · Group 6 · CS 572: Unsupervised Machine Learning · Northern Arizona University · Fall 2026</p>
+
+  <p class="links">
+    <a href="final_report.pdf">Paper (PDF)</a>
+    <a href="final_presentation.pdf">Slides (PDF)</a>
+    <a href="REPO_URL">Code on GitHub</a>
+  </p>
+
+  <h2>Question</h2>
+  <ul>
+    <li>Do self-supervised representations of partial traces flag eventual task failure better than classical anomaly detectors?</li>
+    <li>Is it better to score a trace against its own benchmark (context-aware) or against all benchmarks pooled (global)?</li>
+  </ul>
+  <p>Labels are used only for evaluation, never for fitting, model selection or thresholds.</p>
+
+  <h2>Data</h2>
+  <p><a href="https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2">Exgentic/agent-llm-traces-v2</a>: 10,056 agent runs across 6 benchmarks, 5 models and 5 agent harnesses (42% failures). Splits are grouped by task, so no task appears in both training and test data. 7,575 runs are used: 5,300 train, 1,138 validation, 1,137 test.</p>
+
+  <h2>Method</h2>
+  <ul>
+    <li><strong>Features:</strong> token counts, missing-token flags, call errors and tool-call requests for each LLM call.</li>
+    <li><strong>Classical baselines:</strong> PCA, Gaussian mixture, Isolation Forest and K-Means on per-trace summary statistics.</li>
+    <li><strong>Self-supervised encoder:</strong> a small Transformer trained to reconstruct masked calls. Traces are scored by Mahalanobis distance in its embedding space, either against all training traces (SSL-Global) or against the trace's own benchmark (SSL-Context, TraceGuard).</li>
+    <li><strong>Evaluation:</strong> scores after 25/50/75/100% of each trace and after the first 5 and 10 calls. Average precision is the main metric, with 95% task-group bootstrap intervals.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <p>Held-out test set, 39.9% failures (no-skill average precision 0.399):</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Method</th><th class="n">AP, full trace</th><th class="n">AUROC, full trace</th><th class="n">AP, first 5 calls</th></tr>
+    <tr><td>Isolation Forest</td><td class="n">0.473</td><td class="n">0.580</td><td class="n">0.436</td></tr>
+    <tr><td>SSL-Global</td><td class="n">0.448</td><td class="n">0.577</td><td class="n">0.468</td></tr>
+    <tr><td>GMM</td><td class="n">0.446</td><td class="n">0.533</td><td class="n">0.414</td></tr>
+    <tr><td>PCA</td><td class="n">0.445</td><td class="n">0.573</td><td class="n">0.419</td></tr>
+    <tr><td>K-Means</td><td class="n">0.440</td><td class="n">0.580</td><td class="n">0.442</td></tr>
+    <tr class="ours"><td>SSL-Context (TraceGuard)</td><td class="n">0.402</td><td class="n">0.490</td><td class="n">0.372</td></tr>
+    <tr><td>Prefix length (reference)</td><td class="n">0.396</td><td class="n">0.455</td><td class="n">0.384</td></tr>
+  </table>
+  </div>
+
+  <img src="assets/model_comparison.png" alt="Average precision and AUROC for each method at the full trace, with 95% confidence intervals">
+  <p class="cap">Full-trace average precision and AUROC with 95% task-group bootstrap intervals.</p>
+
+  <img src="assets/early_detection.png" alt="Average precision and AUROC for each method as more of the trace is observed">
+  <p class="cap">Scores as more of each trace is observed.</p>
+
+  <img src="assets/benchmark_average_precision.png" alt="Average precision for each method on each benchmark">
+  <p class="cap">Average precision by benchmark.</p>
+
+  <img src="assets/ablations.png" alt="Average precision of the self-supervised scores when token, error or tool features are removed">
+  <p class="cap">Feature ablations for the two self-supervised scores.</p>
+
+  <h2>Findings</h2>
+  <ul>
+    <li><strong>Context-aware scoring did not help.</strong> SSL-Context was the weakest method at every checkpoint, close to counting calls.</li>
+    <li><strong>The global self-supervised score was the best early detector</strong> (AP 0.468 after 5 calls, 0.475 after 10).</li>
+    <li>Isolation Forest was best on full traces. All signals are weak (AUROC at most 0.65) and depend strongly on the benchmark.</li>
+    <li>Likely reasons context hurt: small per-benchmark samples, lost between-benchmark signal, and failing runs that are longer but not unusual.</li>
+  </ul>
+
+  <h2>Run it</h2>
+<pre>python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+python run.py</pre>
+  <p>Full instructions are in the <a href="REPO_URL">repository README</a>.</p>
+
+  <footer>Code released under the MIT License.</footer>
+</main>
+</body>
+</html>
