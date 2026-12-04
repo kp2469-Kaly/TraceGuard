@@ -2,6 +2,8 @@
 
 Unsupervised detection of failing AI-agent runs from partial execution traces.
 
+**Authors:** Kalyana Balaji Rajgopal Pabbisetty, Sathish Reddy Pidugu (Group 6, CS 572: Unsupervised Machine Learning, Northern Arizona University)
+
 TraceGuard asks two questions:
 
 1. Do self-supervised representations of partial traces flag eventual task failure better than classical anomaly detectors?
