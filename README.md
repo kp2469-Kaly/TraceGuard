@@ -42,7 +42,7 @@ results/                   metrics, predictions, error analysis, figures (from t
 models/sequence_encoder.pt trained encoder weights and config
 notebooks/dataset_audit.ipynb  initial exploration of the raw dataset
 paper/                     paper (Markdown and PDF)
-slides/                    presentation (Markdown and PDF)
+slides/                    presentation (PDF)
 ```
 
 ## Setup
