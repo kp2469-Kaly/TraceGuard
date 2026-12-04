@@ -402,7 +402,7 @@ truly unavailable during development.
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python run.py          # full pipeline (~10 min on CPU)
+python run.py          # full pipeline (about 10 min on CPU)
 python -m pytest -q    # 13 tests
 ```
 
@@ -412,6 +412,9 @@ configurations, encoder training curves and the headline results.
 `results/predictions.csv` contains every test score, threshold and label, so
 every metric can be recomputed.
 Data: [Exgentic/agent-llm-traces-v2](https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2).
+
+Code: <https://github.com/kp2469-Kaly/TraceGuard>. Website:
+<https://kp2469-kaly.github.io/TraceGuard/>.
 
 ## References
 

@@ -11,8 +11,11 @@ style: |
 # TraceGuard
 ## Can self-supervised trace representations flag failing AI agents?
 
-Kalyana Balaji Rajgopal Pabbisetty · Group 6
-CS 572: Unsupervised Machine Learning · Final project
+Kalyana Balaji Rajgopal Pabbisetty · Group 6 · CS 572: Unsupervised Machine Learning
+
+**Website:** https://kp2469-kaly.github.io/TraceGuard/
+
+**Code:** https://github.com/kp2469-Kaly/TraceGuard
 
 **H1:** Self-supervised embeddings of partial traces flag eventual failure
 better than classical anomaly detectors.
@@ -218,12 +221,14 @@ evaluation
 
 ```bash
 python -m pip install -r requirements.txt
-python run.py          # full pipeline, ~10 min on CPU
+python run.py          # full pipeline, about 10 min on CPU
 python -m pytest -q    # 13 tests pass
 ```
 
-- Dataset revision `ccd4c607…` · seed 42 · code fingerprint
+- Dataset revision `ccd4c607` · seed 42 · code fingerprint
   `531ffdbdef9efc81`
 - Outputs: `results/summary.json`, `metrics.csv`, `predictions.csv`,
   `error_analysis.json`, `figures/`
-- Report: [`paper/final_report.md`](../paper/final_report.md)
+- Paper: `paper/final_report.pdf`
+- **Website:** https://kp2469-kaly.github.io/TraceGuard/
+- **Code:** https://github.com/kp2469-Kaly/TraceGuard
