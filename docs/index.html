@@ -75,17 +75,17 @@
   </table>
   </div>
 
-  <img src="assets/model_comparison.png" alt="Average precision and AUROC for each method at the full trace, with 95% confidence intervals">
-  <p class="cap">Full-trace average precision and AUROC with 95% task-group bootstrap intervals.</p>
+  <img src="assets/model_comparison.png" alt="Bar charts of average precision and AUROC for seven methods on full runs, with confidence intervals and a dashed random-guess line">
+  <p class="cap"><strong>Full runs.</strong> How well each method flags failing runs when it sees the whole run. Bar height is the score, black lines are 95% confidence intervals, and the dashed line is random guessing (AP 0.40, AUROC 0.5). Isolation Forest scores highest. SSL-Context sits on the random line.</p>
 
-  <img src="assets/early_detection.png" alt="Average precision and AUROC for each method as more of the trace is observed">
-  <p class="cap">Scores as more of each trace is observed.</p>
+  <img src="assets/early_detection.png" alt="Line charts of average precision and AUROC for seven methods at 25, 50, 75 and 100 percent of each run">
+  <p class="cap"><strong>Partial runs.</strong> Scores after seeing 25%, 50%, 75% and 100% of each run. Shaded bands are 95% confidence intervals and the dashed line is random guessing. Most methods stay a little above random at every point. SSL-Context and prefix length stay near or below it.</p>
 
-  <img src="assets/benchmark_average_precision.png" alt="Average precision for each method on each benchmark">
-  <p class="cap">Average precision by benchmark.</p>
+  <img src="assets/benchmark_average_precision.png" alt="Heatmap of average precision for seven methods across six benchmarks">
+  <p class="cap"><strong>By benchmark.</strong> Average precision for each method (rows) on each benchmark (columns), using full runs. Brighter cells are higher. The &ldquo;prev.&rdquo; value is the test failure rate, which is also the random-guess score. On AppWorld and &tau;&sup2; Airline, simply counting calls (prefix length) beats every anomaly method. On SWE-bench, where only 9% of runs fail, SSL-Context reaches 0.35.</p>
 
-  <img src="assets/ablations.png" alt="Average precision of the self-supervised scores when token, error or tool features are removed">
-  <p class="cap">Feature ablations for the two self-supervised scores.</p>
+  <img src="assets/ablations.png" alt="Line charts of SSL-Context and SSL-Global average precision with all features and with token, error or tool features removed">
+  <p class="cap"><strong>Feature ablations.</strong> Average precision when the encoder is retrained without one feature group (token, error or tool). Left: removing any group slightly raises SSL-Context, so no single group explains its weakness. Right: for SSL-Global, removing tool features lowers the score most from 50% onward, while removing error features raises it.</p>
 
   <h2>Findings</h2>
   <ul>
