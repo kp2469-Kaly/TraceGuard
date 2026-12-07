@@ -3,9 +3,10 @@ title: "TraceGuard: Context-Aware Self-Supervised Anomaly Detection for Autonomo
 author:
   - Kalyana Balaji Rajgopal Pabbisetty
   - Sathish Reddy Pidugu
+date: "Group 4 · CS 572: Unsupervised Machine Learning · Northern Arizona University · Fall 2026"
 ---
 
-::: abstract
+::: {custom-style="Abstract"}
 **Abstract.** Autonomous agents built on large language models (LLMs) produce
 long, multi-step execution traces, and failure labels for those traces often
 arrive late or not at all. We study whether failing agent runs can be flagged
@@ -234,7 +235,7 @@ Fig. 1).
 
 : **Table 4.** Pooled AUROC on the test set (no-skill 0.5).
 
-![**Figure 1.** Pooled AP and AUROC on full traces with 95% task-group bootstrap intervals. The dashed line is random guessing. Isolation Forest scores highest; SSL-Context sits on the random line.](../results/figures/model_comparison.png)
+![**Figure 1.** Pooled AP and AUROC on full traces with 95% task-group bootstrap intervals. The dashed line is random guessing. Isolation Forest scores highest; SSL-Context sits on the random line.](../results/figures/model_comparison.png){width=6.6in}
 
 Paired against SSL-Context, SSL-Global gains +0.047 AP [0.025, 0.071] on full
 traces, +0.096 [0.072, 0.124] after five calls and +0.109 [0.077, 0.144] after
@@ -244,7 +245,7 @@ difference between SSL-Context and prefix length is not significant
 unlabelled validation scores, each method flags 4–7% of test sessions, so
 recall is low (2.9–7.3%).
 
-![**Figure 2.** Pooled AP and AUROC after 25%, 50%, 75% and 100% of each trace. Shaded bands are 95% intervals. Most methods stay slightly above random throughout; SSL-Context and prefix length do not.](../results/figures/early_detection.png)
+![**Figure 2.** Pooled AP and AUROC after 25%, 50%, 75% and 100% of each trace. Shaded bands are 95% intervals. Most methods stay slightly above random throughout; SSL-Context and prefix length do not.](../results/figures/early_detection.png){width=6.6in}
 
 ## 5.2 Per-benchmark results
 
@@ -257,7 +258,7 @@ longer, not stranger. K-Means is strongest on BrowseCompPlus and τ² Retail and
 Telecom. Averaged over benchmarks, SSL-Context's AUROC is 0.516 against 0.560
 for SSL-Global, so its pooled deficit is partly a within-benchmark deficit.
 
-![**Figure 3.** Average precision of each method (rows) on each benchmark (columns) for full traces. "prev." is the test failure rate, which equals the random-guess score.](../results/figures/benchmark_average_precision.png)
+![**Figure 3.** Average precision of each method (rows) on each benchmark (columns) for full traces. "prev." is the test failure rate, which equals the random-guess score.](../results/figures/benchmark_average_precision.png){width=5.6in}
 
 ## 5.3 Ablations and error analysis
 
@@ -267,7 +268,7 @@ SSL-Global, removing token or tool features lowers AUROC from 0.577 to 0.551
 and 0.550, while removing error features leaves it unchanged (0.580). These
 differences are within bootstrap noise and are descriptive only.
 
-![**Figure 4.** Full-trace AP when the encoder is retrained without token, error or tool features. Left: SSL-Context. Right: SSL-Global.](../results/figures/ablations.png)
+![**Figure 4.** Full-trace AP when the encoder is retrained without token, error or tool features. Left: SSL-Context. Right: SSL-Global.](../results/figures/ablations.png){width=6.6in}
 
 The signal depends strongly on the agent model and harness. Isolation Forest
 reaches AUROC 0.828 and SSL-Global 0.792 on DeepSeek-V3.2 runs, but only 0.524
@@ -321,7 +322,7 @@ figures are available at <https://github.com/kp2469-Kaly/TraceGuard>.
 
 # References
 
-::: references
+::: {custom-style="Bibliography"}
 [1] V. Chandola, A. Banerjee, and V. Kumar, "Anomaly detection: A survey," *ACM Computing Surveys*, vol. 41, no. 3, art. 15, 2009.
 
 [2] F. T. Liu, K. M. Ting, and Z.-H. Zhou, "Isolation Forest," in *Proc. IEEE Int. Conf. on Data Mining (ICDM)*, 2008, pp. 413–422.
