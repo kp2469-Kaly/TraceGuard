@@ -18,7 +18,7 @@
   h1 { font-size: 2.2rem; margin: 0 0 4px; color: var(--accent); }
   h2 { font-size: 1.3rem; margin: 40px 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
   .sub { color: var(--muted); margin: 0 0 20px; }
-  .links a { display: inline-block; margin: 0 8px 8px 0; padding: 8px 14px; border-radius: 6px; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; }
+  /* .links */ .links a { display: inline-block; margin: 0 8px 8px 0; padding: 8px 14px; border-radius: 6px; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; }
   a { color: var(--accent); }
   table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
   .scroll { overflow-x: auto; }
@@ -38,9 +38,6 @@
   <p class="sub">Context-Aware Self-Supervised Anomaly Detection for Autonomous AI Agent Workflows<br>
   Kalyana Balaji Rajgopal Pabbisetty · Sathish Reddy Pidugu · Group 4 · CS 572: Unsupervised Machine Learning · Northern Arizona University · Fall 2026</p>
 
-  <p class="links">
-    <a href="https://github.com/kp2469-Kaly/TraceGuard">Code on GitHub</a>
-  </p>
 
   <h2>Question</h2>
   <ul>
@@ -60,21 +57,7 @@
     <li><strong>Evaluation:</strong> scores after 25/50/75/100% of each trace and after the first 5 and 10 calls. Average precision is the main metric, with 95% task-group bootstrap intervals.</li>
   </ul>
 
-  <h2>Results</h2>
-  <p>Held-out test set, 39.9% failures (no-skill average precision 0.399):</p>
-  <div class="scroll">
-  <table>
-    <tr><th>Method</th><th class="n">AP, full trace</th><th class="n">AUROC, full trace</th><th class="n">AP, first 5 calls</th></tr>
-    <tr><td>Isolation Forest</td><td class="n">0.473</td><td class="n">0.580</td><td class="n">0.436</td></tr>
-    <tr><td>SSL-Global</td><td class="n">0.448</td><td class="n">0.577</td><td class="n">0.468</td></tr>
-    <tr><td>GMM</td><td class="n">0.446</td><td class="n">0.533</td><td class="n">0.414</td></tr>
-    <tr><td>PCA</td><td class="n">0.445</td><td class="n">0.573</td><td class="n">0.419</td></tr>
-    <tr><td>K-Means</td><td class="n">0.440</td><td class="n">0.580</td><td class="n">0.442</td></tr>
-    <tr class="ours"><td>SSL-Context (TraceGuard)</td><td class="n">0.402</td><td class="n">0.490</td><td class="n">0.372</td></tr>
-    <tr><td>Prefix length (reference)</td><td class="n">0.396</td><td class="n">0.455</td><td class="n">0.384</td></tr>
-  </table>
-  </div>
-
+  <h2>Figures</h2>
   <img src="assets/model_comparison.png" alt="Bar charts of average precision and AUROC for seven methods on full runs, with confidence intervals and a dashed random-guess line">
   <p class="cap"><strong>Full runs.</strong> How well each method flags failing runs when it sees the whole run. Bar height is the score, black lines are 95% confidence intervals, and the dashed line is random guessing (AP 0.40, AUROC 0.5). Isolation Forest scores highest. SSL-Context sits on the random line.</p>
 
@@ -101,7 +84,6 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pytest -q
 python run.py</pre>
-  <p>Full instructions are in the <a href="https://github.com/kp2469-Kaly/TraceGuard">repository README</a>.</p>
 
   <footer>Code released under the MIT License.</footer>
 </main>

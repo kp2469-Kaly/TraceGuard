@@ -91,14 +91,6 @@ Other options:
 | `results/error_analysis.json` | subgroup metrics and example false positives and negatives |
 | `results/figures/*.png` | figures used in the paper and slides |
 
-## Limitations
-
-- Percentage checkpoints are retrospective, because a trace's final length is unknown during a live run. The fixed 5- and 10-call checkpoints avoid this.
-- 2,481 τ² sessions have no task marker and are excluded, which may bias the τ² results.
-- The dataset has no tool-execution spans or usable timing, so tool use is measured as tool-call requests.
-- Calls with no output message have their tool-request count set to zero, so missing and genuine zero counts are not distinguished.
-- Results come from one split and seed.
-
 ## License
 
 [MIT](LICENSE)
